@@ -1,0 +1,72 @@
+import { createBrowserRouter, Navigate } from "react-router-dom";
+import LoginPage from "../Pages/login.jsx";
+import { PrivateRoute } from "../Central_Store/app_context.jsx";
+import DashboardLayout from "../Components/DashboardLayout.jsx";
+import Home from "../Pages/Home.jsx";
+import CabBooking from "../Pages/CabBooking.jsx";
+import ShareVehicle from "../Pages/ShareVehicle.jsx";
+import ShareVehicleDetail from "../Pages/ShareVehicleDetail.jsx";
+import CabDetail from "../Pages/CabDetail.jsx";
+import Driver from "../Pages/Driver.jsx";
+import DriverDetail from "../Pages/DriverDetail.jsx";
+import DriverVehicles from "../Pages/DriverVehicle.jsx";
+import DriverVehicleDetail from "../Pages/DriverVehicleDetail.jsx";
+import DriverSubscription from "../Pages/DriverSubscription.jsx";
+import DriverSubscriptionDetail from "../Pages/DriverSubscriptionDetail.jsx";
+import Referral from "../Pages/Referral.jsx";
+import RentalPackage from "../Pages/RentalPackage.jsx";
+import OnBoarding from "../Pages/OnBoarding.jsx";
+import InterCityHistory from "../Pages/InterCityHistory.jsx";
+import RentalRides from "../Pages/RentalRides.jsx";
+import WorkInProgress from "../Pages/WorkInProgress.jsx";
+import VehicleModel from "../Pages/VehicleModel.jsx";
+import SupportTicket from "../Pages/SupportTicket.jsx";
+import SubscriptionPlan from "../Pages/SubscriptionPlan.jsx";
+import Customers from "../Pages/Customers.jsx";
+import CustomerDetail from "../Pages/CustomerDetail.jsx";
+import Banner from "../Pages/Banner.jsx";
+import Offer from "../Pages/Offer.jsx";
+
+export const router = createBrowserRouter([
+  {
+    path: "/",
+    element: <LoginPage />,
+  },
+  {
+    element: <PrivateRoute />,
+    children: [
+      {
+        path: "/dashboard",
+        element: <DashboardLayout />,
+        children: [
+          { index: true, element: <Navigate to="home" replace /> },
+          { path: "home", element: <Home /> },
+          { path: "cab-booking", element: <CabBooking /> },
+          { path: "cab-detail/:id", element: <CabDetail /> },
+          { path: "share-vehicles", element: <ShareVehicle /> },
+          { path: "share-vehicle-detail/:id", element: <ShareVehicleDetail /> },
+          { path: "driver", element: <Driver /> },
+          { path: "driver-detail/:id", element: <DriverDetail /> },
+          { path: "driver-vehicles", element: <DriverVehicles /> },
+          { path: "driver-vehicle-detail/:id", element: <DriverVehicleDetail /> },
+          { path: "driver-subscription", element: <DriverSubscription /> },
+          { path: "driver-subscription-detail/:id", element: <DriverSubscriptionDetail /> },
+          { path: "referals", element: <Referral /> },
+          { path: "customers", element: <Customers /> },
+          { path: "customer-detail/:id", element: <CustomerDetail /> },
+          { path: "banner", element: <Banner />},
+          { path: "offers", element: <Offer />},
+          { path: "onboarding", element: <OnBoarding /> },
+          { path: "intercity-history", element: <InterCityHistory /> },
+          { path: "subscription-plan", element: <SubscriptionPlan /> },
+          { path: "vehicles", element: <VehicleModel /> },
+          { path: "rental-rides", element: <RentalRides /> },
+          { path: "rental-package", element: <RentalPackage /> },
+          { path: "support-ticket", element: <SupportTicket /> },
+          { path: "work", element: <WorkInProgress /> },
+          { path: "*", element: <WorkInProgress /> },
+        ],
+      },
+    ],
+  },
+]);
